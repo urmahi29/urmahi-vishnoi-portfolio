@@ -1,0 +1,18 @@
+name: Rename portfolio to index
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  rename:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Rename file
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          mv portfolio-2-cinematic-luxury.html index.html
+          git add -A
+          git commit -m "Rename portfolio to index.html"
+          git push
